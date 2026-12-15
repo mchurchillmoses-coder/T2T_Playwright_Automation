@@ -52,7 +52,7 @@ test.only("Autoamate the Check box and Radio Button", async ({page}) => {
  await page. locator("(//span[@class='text'])[3]").click();
 
  const yesRadio = await page. locator("#yesRadio"); // check the radio button
- yesRadio.check(); // check the radio button
+ await yesRadio.check(); // check the radio button
 
  const isYesRadioChecked = await yesRadio.isChecked(); // check the radio button is checked or not
  console.log("Is Yes Radio Button Checked: " + isYesRadioChecked); // print the result

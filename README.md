@@ -1,0 +1,154 @@
+# T2T Playwright Automation
+
+This repository contains Playwright automation practice examples for learning browser automation and end-to-end testing.
+
+## Technologies
+
+- Playwright Test
+- JavaScript
+- Node.js
+- Chromium, Firefox, and WebKit
+
+## Project Structure
+
+```text
+.
+|-- playwright.config.js
+|-- package.json
+|-- tests/
+|   |-- Day_01.spec.js
+|   |-- Day_02.spec.js
+|   |-- Day_03.spec.js
+|   |-- Day_04.spec.js
+|   `-- example.spec.js
+|-- playwright-report/
+`-- test-results/
+```
+
+## Test Coverage
+
+### Day 01
+
+- Launches Chromium through Playwright.
+- Creates a browser context and a new page.
+- Navigates to the Playwright website.
+
+### Day 02
+
+- Automates login on Sauce Demo.
+- Fills username and password fields.
+- Clicks the login button.
+- Uses assertions to verify the inventory URL and product logo.
+- Demonstrates login and text retrieval on Demo Web Shop.
+
+### Day 03
+
+- Demonstrates browser navigation and waiting scenarios.
+- Reuses locators for the Demo Web Shop login form.
+- Retrieves product titles.
+- Automates radio buttons using `check()`, `isChecked()`, and `toBeChecked()`.
+- Automates checkboxes using `check()`, `uncheck()`, `isChecked()`, and `toBeChecked()`.
+- Includes visibility assertions for checkbox elements.
+
+### Day 04
+
+- Demonstrates frame automation with `frameLocator()` and `frame()`.
+- Fills text fields inside nested frames.
+- Automates radio buttons and checkboxes inside an iframe.
+- Submits a form from within a nested frame.
+- Demonstrates mouse actions:
+  - Hover
+  - Right click
+  - Double click
+  - Drag and drop
+
+### Example
+
+- Verifies that the Playwright documentation page has the expected title.
+- Verifies navigation to the Installation page.
+
+## Prerequisites
+
+- Node.js 18 or later
+- npm
+
+## Installation
+
+Install the project dependencies:
+
+```bash
+npm install
+```
+
+Install Playwright browsers if they are not already installed:
+
+```bash
+npx playwright install
+```
+
+## Running Tests
+
+Run the complete test suite:
+
+```bash
+npx playwright test
+```
+
+Run tests in a specific file:
+
+```bash
+npx playwright test tests/Day_04.spec.js
+```
+
+Run tests with a visible browser:
+
+```bash
+npx playwright test --headed
+```
+
+Run tests in one browser project:
+
+```bash
+npx playwright test --project=chromium
+npx playwright test --project=firefox
+npx playwright test --project=webkit
+```
+
+Run tests in debug mode:
+
+```bash
+npx playwright test --debug
+```
+
+Open the generated HTML report:
+
+```bash
+npx playwright show-report
+```
+
+## Configuration
+
+The test configuration is in [playwright.config.js](playwright.config.js).
+
+It currently:
+
+- Uses `./tests` as the test directory.
+- Runs tests in parallel.
+- Uses the HTML reporter.
+- Captures traces on the first retry.
+- Configures Chromium, Firefox, and WebKit projects.
+- Uses CI-specific retries and worker limits when `CI` is enabled.
+
+Generated folders are ignored through [`.gitignore`](.gitignore):
+
+- `test-results`
+- `playwright-report`
+- `blob-report`
+- `playwright/.cache`
+- `playwright/.auth`
+
+## Notes
+
+- Some tests depend on external demo websites and require internet access.
+- Demo login values are defined directly in the test files.
+- Remove or adjust `test.only()` from a spec when running the full suite, because Playwright will only run tests marked with `only` from the loaded test files.
