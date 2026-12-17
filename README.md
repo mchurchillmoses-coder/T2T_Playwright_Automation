@@ -20,6 +20,7 @@ This repository contains Playwright automation practice examples for learning br
 |   |-- Day_02.spec.js
 |   |-- Day_03.spec.js
 |   |-- Day_04.spec.js
+|   |-- Day_05.spec.js
 |   `-- example.spec.js
 |-- playwright-report/
 `-- test-results/
@@ -62,6 +63,13 @@ This repository contains Playwright automation practice examples for learning br
   - Double click
   - Drag and drop
 
+### Day 05
+
+- Demonstrates keyboard automation using `Control+A`, `Control+C`, and `Control+V`.
+- Uses browser clipboard permissions for copy and paste actions.
+- Fills and selects text in a diff-checker text area.
+- Verifies that the pasted text is displayed in the second text area.
+
 ### Example
 
 - Verifies that the Playwright documentation page has the expected title.
@@ -97,7 +105,7 @@ npx playwright test
 Run tests in a specific file:
 
 ```bash
-npx playwright test tests/Day_04.spec.js
+npx playwright test tests/Day_05.spec.js
 ```
 
 Run tests with a visible browser:
