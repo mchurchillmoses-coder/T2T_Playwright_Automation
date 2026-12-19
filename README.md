@@ -21,6 +21,7 @@ This repository contains Playwright automation practice examples for learning br
 |   |-- Day_03.spec.js
 |   |-- Day_04.spec.js
 |   |-- Day_05.spec.js
+|   |-- Day_06.spec.js
 |   `-- example.spec.js
 |-- playwright-report/
 `-- test-results/
@@ -69,6 +70,15 @@ This repository contains Playwright automation practice examples for learning br
 - Uses browser clipboard permissions for copy and paste actions.
 - Fills and selects text in a diff-checker text area.
 - Verifies that the pasted text is displayed in the second text area.
+
+### Day 06
+
+- Demonstrates single-file and multiple-file uploads on the Automation Testing Practice site.
+- Uses `String.raw` for Windows file paths and passes multiple paths to `setInputFiles()` as an array.
+- Captures viewport, full-page, and element screenshots.
+- Includes examples for grouping and skipping tests.
+
+The upload examples use files from `C:\Users\Asus\Downloads`; update these paths to files that exist on your machine before running them. The screenshot examples also use machine-specific output paths.
 
 ### Example
 
@@ -159,4 +169,4 @@ Generated folders are ignored through [`.gitignore`](.gitignore):
 
 - Some tests depend on external demo websites and require internet access.
 - Demo login values are defined directly in the test files.
-- Remove or adjust `test.only()` from a spec when running the full suite, because Playwright will only run tests marked with `only` from the loaded test files.
+- Remove or adjust `test.only()` in [Day_06.spec.js](tests/Day_06.spec.js) when running the full suite, because Playwright runs only tests marked with `only` from loaded test files.
